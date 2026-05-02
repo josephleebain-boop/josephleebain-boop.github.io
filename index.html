@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Joseph Lee Bain</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0c0e;--surface:#111418;--surface2:#181c22;
+  --border:#1e2530;--green:#00e57a;--green-glow:rgba(0,229,122,0.12);
+  --text:#e8edf3;--muted:#6b7a8d;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'JetBrains Mono',monospace;font-size:14px;line-height:1.7;min-height:100vh;}
+nav{position:sticky;top:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:1rem 2.5rem;background:rgba(10,12,14,0.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--green);}
+.nav-links{display:flex;gap:2rem}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:11px;letter-spacing:0.08em;text-transform:uppercase;transition:color .2s;}
+.nav-links a:hover{color:var(--green)}
+section{padding:5rem 2.5rem;max-width:900px;margin:0 auto}
+.hero{min-height:80vh;display:flex;flex-direction:column;justify-content:center;padding-top:6rem;padding-bottom:4rem;}
+.hero-tag{display:inline-block;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);border:1px solid var(--green);padding:4px 12px;border-radius:2px;margin-bottom:2rem;background:var(--green-glow);}
+.hero h1{font-family:'Syne',sans-serif;font-size:clamp(2.2rem,6vw,4rem);font-weight:800;line-height:1.05;letter-spacing:-1px;margin-bottom:1.5rem;}
+.hero h1 .highlight{color:var(--green)}
+.hero-desc{font-size:13px;color:var(--muted);max-width:540px;margin-bottom:2.5rem;line-height:1.9;}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.btn{display:inline-block;padding:10px 22px;font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.05em;text-decoration:none;cursor:pointer;border-radius:3px;transition:all .2s;border:none;}
+.btn-primary{background:var(--green);color:#0a0c0e;font-weight:700;}
+.btn-primary:hover{background:#00ff88;transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--text);border:1px solid var(--border);}
+.btn-outline:hover{border-color:var(--green);color:var(--green)}
+.status-dot{display:inline-flex;align-items:center;gap:8px;font-size:11px;color:var(--green);margin-top:2.5rem;}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+.section-header{display:flex;align-items:center;gap:1rem;margin-bottom:2rem;}
+.section-label{font-size:11px;letter-spacing:0.15em;text-transform:uppercase;color:var(--green);white-space:nowrap;}
+.section-line{flex:1;height:1px;background:var(--border);}
+.section-title{font-family:'Syne',sans-serif;font-size:1.8rem;font-weight:800;margin-bottom:0.5rem;letter-spacing:-0.5px;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:2rem;}
+.skill-card{background:var(--surface);padding:1.5rem;transition:background .2s;}
+.skill-card:hover{background:var(--surface2)}
+.skill-card-tag{font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:var(--green);margin-bottom:0.75rem;}
+.skill-card-title{font-family:'Syne',sans-serif;font-weight:600;font-size:0.95rem;margin-bottom:0.75rem;}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11px;padding:3px 8px;background:var(--bg);border:1px solid var(--border);border-radius:2px;color:var(--muted);transition:all .2s;cursor:default;}
+.tag:hover{border-color:var(--green);color:var(--green)}
+.exp-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.75rem;position:relative;transition:background .2s;margin-top:2rem;}
+.exp-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--green);border-radius:3px 0 0 3px;}
+.exp-card:hover{background:var(--surface2)}
+.exp-meta{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.75rem;}
+.exp-company{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;}
+.exp-date{font-size:11px;color:var(--green);letter-spacing:0.08em;}
+.exp-role{font-size:12px;color:var(--muted);margin-bottom:1rem;}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.exp-bullets li{font-size:12px;color:var(--muted);padding-left:1rem;position:relative;line-height:1.7;}
+.exp-bullets li::before{content:'▸';position:absolute;left:0;color:var(--green);}
+.projects-grid{display:flex;flex-direction:column;gap:1px;border:1px solid var(--border);border-radius:6px;overflow:hidden;margin-top:2rem;}
+.project-card{background:var(--surface);padding:1.75rem;display:grid;grid-template-columns:1fr auto;gap:1rem;align-items:start;transition:background .2s;position:relative;}
+.project-card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:transparent;transition:background .2s;}
+.project-card:hover{background:var(--surface2)}
+.project-card:hover::before{background:var(--green)}
+.project-title{font-family:'Syne',sans-serif;font-weight:600;font-size:1rem;margin-bottom:0.4rem;}
+.project-desc{font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:0.75rem;max-width:580px;}
+.project-stack{display:flex;gap:6px;flex-wrap:wrap;}
+.edu-card{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:1.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-top:2rem;}
+.edu-degree{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:0.3rem;}
+.edu-school{font-size:12px;color:var(--muted);}
+.edu-year{font-size:11px;color:var(--green);letter-spacing:0.08em;}
+.cert-list{display:flex;flex-direction:column;gap:8px;margin-top:2rem;}
+.cert-item{background:var(--surface);border:1px solid var(--border);border-radius:4px;padding:0.85rem 1.25rem;display:flex;justify-content:space-between;align-items:center;font-size:12px;}
+.cert-name{color:var(--text);}
+.cert-date{color:var(--green);font-size:11px;}
+.contact-box{background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:3rem;text-align:center;}
+.contact-box h3{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;margin-bottom:1rem;letter-spacing:-0.5px;}
+.contact-box p{color:var(--muted);margin-bottom:2rem;font-size:13px;}
+.contact-links{display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;}
+.contact-link{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color .2s;}
+.contact-link:hover{color:var(--green)}
+footer{text-align:center;padding:2rem;border-top:1px solid var(--border);font-size:11px;color:var(--muted);}
+.reveal{opacity:0;transform:translateY(20px);transition:all .6s cubic-bezier(.25,.46,.45,.94)}
+.reveal.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">JLB.dev</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Work</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero" id="about">
+  <div class="hero-tag">Open to opportunities</div>
+  <h1>Hi, I'm <span class="highlight">Joseph Lee Bain</span>.<br>I build for the<br>web & beyond.</h1>
+  <p class="hero-desc">Computer Engineering graduate with hands-on experience in web development and IoT systems. Passionate about software and embedded systems — from Vue.js dashboards to ESP32-powered flood barriers.</p>
+  <div class="hero-actions">
+    <a href="#projects" class="btn btn-primary">See my work</a>
+    <a href="#contact" class="btn btn-outline">Get in touch</a>
+  </div>
+  <div class="status-dot">
+    <span class="dot"></span>
+    Based in Sibulan, Negros Oriental, Philippines
+  </div>
+</section>
+
+<section id="skills" class="reveal">
+  <div class="section-header">
+    <span class="section-label">// 01</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">Skills & Stack</h2>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-tag">Languages</div>
+      <div class="skill-card-title">Programming</div>
+      <div class="skill-tags">
+        <span class="tag">JavaScript</span>
+        <span class="tag">C++</span>
+        <span class="tag">SQL / MySQL</span>
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-tag">Frontend</div>
+      <div class="skill-card-title">Web Development</div>
+      <div class="skill-tags">
+        <span class="tag">Vue.js</span>
+        <span class="tag">Figma</span>
+        <span class="tag">REST APIs</span>
+        <span class="tag">VS Code</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-tag">Hardware</div>
+      <div class="skill-card-title">Embedded & IoT</div>
+      <div class="skill-tags">
+        <span class="tag">ESP32</span>
+        <span class="tag">Blynk</span>
+        <span class="tag">GSM / SIM800L</span>
+        <span class="tag">PC Assembly</span>
+        <span class="tag">Troubleshooting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="reveal">
+  <div class="section-header">
+    <span class="section-label">// 02</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">Experience</h2>
+  <div class="exp-card">
+    <div class="exp-meta">
+      <div>
+        <div class="exp-company">Miller Development</div>
+        <div class="exp-role">On-the-Job Trainee</div>
+      </div>
+      <div class="exp-date">June 2025</div>
+    </div>
+    <ul class="exp-bullets">
+      <li>Developed key features of a web-based Employee Record Management System</li>
+      <li>Integrated employee data from APIs to support real-time updates and accuracy</li>
+      <li>Collaborated with a 5-member team using Figma-based UI/UX designs</li>
+      <li>Performed debugging and code quality checks to ensure system reliability</li>
+    </ul>
+  </div>
+</section>
+
+<section id="projects" class="reveal">
+  <div class="section-header">
+    <span class="section-label">// 03</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">Featured Projects</h2>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div>
+        <div class="project-title">Automated Deployable Flood Barrier</div>
+        <p class="project-desc">IoT-based automated flood barrier for residential use with early warning system. Led a team of four — designed sensor logic, integrated cloud monitoring, and delivered SMS alerts in real time. Defended before a panel of professors.</p>
+        <div class="project-stack">
+          <span class="tag">ESP32</span>
+          <span class="tag">C++</span>
+          <span class="tag">Blynk</span>
+          <span class="tag">SIM800L</span>
+          <span class="tag">Ultrasonic Sensors</span>
+        </div>
+      </div>
+    </div>
+    <div class="project-card">
+      <div>
+        <div class="project-title">Employee Record Management System</div>
+        <p class="project-desc">Web-based HR system built during internship. Contributed core features including API-driven employee data integration, real-time updates, and UI implementation from Figma designs.</p>
+        <div class="project-stack">
+          <span class="tag">JavaScript</span>
+          <span class="tag">Vue.js</span>
+          <span class="tag">REST API</span>
+          <span class="tag">SQL</span>
+          <span class="tag">Figma</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" class="reveal">
+  <div class="section-header">
+    <span class="section-label">// 04</span>
+    <div class="section-line"></div>
+  </div>
+  <h2 class="section-title">Education & Certifications</h2>
+  <div class="edu-card">
+    <div>
+      <div class="edu-degree">BS in Computer Engineering</div>
+      <div class="edu-school">Silliman University · Dumaguete City, Negros Oriental</div>
+    </div>
+    <div class="edu-year">March 2026</div>
+  </div>
+  <div class="cert-list">
+    <div class="cert-item">
+      <span class="cert-name">IBM Core 1: Hardware and Network Troubleshooting</span>
+      <span class="cert-date">March 2026</span>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="reveal">
+  <div class="section-header">
+    <span class="section-label">// 05</span>
+    <div class="section-line"></div>
+  </div>
+  <div class="contact-box">
+    <h3>Let's build something.</h3>
+    <p>Got a project or opportunity in mind? I'm open to new roles, collaborations, and conversations.</p>
+    <div class="contact-links">
+      <a href="mailto:josephlee.bain95@gmail.com" class="contact-link">Email</a>
+      <a href="https://linkedin.com/in/bainjosephlee" class="contact-link">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Joseph Lee A. Bain · Computer Engineer · Philippines · 2026</p>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') });
+}, {threshold: 0.1});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if(target) target.scrollIntoView({behavior:'smooth',block:'start'});
+  });
+});
+</script>
+</body>
+</html>
